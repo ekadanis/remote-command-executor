@@ -1,0 +1,6 @@
+@RemoteCommandExecutor_HostAddress = http://localhost:5275
+
+GET {{RemoteCommandExecutor_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "loYwqb/yRUfHpiQn6+utBumaVxWX7ymNqNEMHBCz/+Q=",
+  "Source": "RemoteCommandExecutor",
+  "BasePath": "_content/RemoteCommandExecutor",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  nats:
+    image: nats:2.10-alpine
+    container_name: nats-server
+    ports:
+      - "4222:4222"  # Client connections
+      - "8222:8222"  # HTTP monitoring
+      - "6222:6222"  # Cluster connections
+    command: 
+      - "--user=natsuser"
+      - "--pass=natspass123"
+      - "--http_port=8222"
+    networks:
+      - command-executor-network
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8222/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:17
+    container_name: postgres-db-nats
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: cmd123
+      POSTGRES_DB: cmdDB
+    ports:
+      - "5434:5432"
+    networks:
+      - command-executor-network
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  command-executor-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
